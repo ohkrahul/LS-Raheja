@@ -16,16 +16,16 @@ function counters(tl, el, at = 0.5) {
   });
 }
 
-/** Shows one panel of a stack (grid-area 1/1, hidden by default) and hides the one before it, at time `at`. */
+/** Shows one panel of a stack (grid-area 1/1, hidden in CSS) and hides the one before it, at time `at`. Plain to()
+ *  tweens only: they undo cleanly when the deck steps back or re-enters the slide at its end. */
 function swap(tl, prev, next, at) {
-  if (prev) tl.to(prev, { autoAlpha: 0, y: -12, duration: 0.25, ease: 'power2.in' }, at);
-  if (next) tl.fromTo(next, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: false }, at + (prev ? 0.2 : 0));
+  if (prev) tl.to(prev, { autoAlpha: 0, duration: 0.25, ease: 'power2.in' }, at);
+  if (next) tl.to(next, { autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, at + (prev ? 0.2 : 0));
 }
 
-/** The ask: on the click, the ambition lands. */
+/** The ask: the ambition lands after the goals (no click). */
 function ask(tl, el) {
-  tl.addLabel('amb');
-  tl.from(el.querySelector('.amb-to'), { opacity: 0, x: 30, duration: 0.6, ease: 'power3.out' }, 'amb+=0.05');
+  tl.from(el.querySelector('.amb-to'), { opacity: 0, x: 30, duration: 0.6, ease: 'power3.out' }, 1.2);
 }
 
 /** Category audit: the bars grow from the axis. */
@@ -35,7 +35,7 @@ function audit(tl, el) {
   tl.from(el.querySelectorAll('.chart li b'), { opacity: 0, duration: 0.4, stagger: 0.04 }, 0.9);
 }
 
-/** White space: the three circles drift together; on the click, the overlap lights up. */
+/** White space: the three circles drift together, then the overlap lights up (no click). */
 function whitespace(tl, el) {
   const [r1, r2, r3] = el.querySelectorAll('.ring');
   if (!reduced) {
@@ -43,8 +43,7 @@ function whitespace(tl, el) {
     tl.from(r2, { xPercent: -22, yPercent: 12, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.45);
     tl.from(r3, { xPercent: 22, yPercent: 12, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.6);
   }
-  tl.addLabel('core');
-  tl.from(el.querySelector('.venn-core'), { scale: 0, opacity: 0, duration: 0.7, ease: 'back.out(2.2)' }, 'core+=0.05');
+  tl.from(el.querySelector('.venn-core'), { scale: 0, opacity: 0, duration: 0.7, ease: 'back.out(2.2)' }, reduced ? 0 : 1.6);
 }
 
 /** The creative approach: the ways to shine light up around the line. */
@@ -68,15 +67,14 @@ function formats(tl, el, sig) {
     }
     tl.set(tab, { attr: { 'aria-selected': 'true' } }, at);
     tl.set(tails[k], { display: 'inline' }, at);
-    tl.fromTo(tails[k], { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, at + 0.05);
     tl.to(uses[k], { opacity: 1, duration: 0.4 }, at + 0.15);
     tl.addLabel(`f${k}`);
   });
   tabs.forEach((b, k) => b.addEventListener('click', () => jump(el, k, starts[k]), { signal: sig }));
 }
 
-/** Roll Call: one name per click. Each "Present!" ticks the register, shows where it was answered from and fills a
- *  bench; then the montage, the full house, and the super (student cut; the button switches to the parent cut). */
+/** Roll Call: on arrival the four names answer in turn (tick, where they answer from, a bench fills); one click
+ *  plays the montage, the full house and the super (student cut; the button switches to the parent cut). */
 function rollcall(tl, el, sig) {
   const rows = [...el.querySelectorAll('.reg-rows li')];
   const seats = [...el.querySelectorAll('.room i')];
@@ -92,33 +90,34 @@ function rollcall(tl, el, sig) {
 
   const tick = (row, at) => {
     tl.to(row, { backgroundColor: 'rgba(240, 90, 40, 0.1)', duration: 0.3 }, at);
-    tl.fromTo(row.querySelector('i'), { opacity: 0, scale: 2.2, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, at + 0.1);
+    tl.to(row.querySelector('i'), { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + 0.1);
   };
   const fill = (list, at, each = 0.05) => tl.to(list, { backgroundColor: ORANGE, duration: 0.25, stagger: each }, at);
   const next = () => tl.duration() + 0.05;
 
+  // on arrival: the register opens and the four names answer, one after another (no clicks)
   swap(tl, null, scs[0], Math.max(0, tl.duration() - 0.6));
   fill(seats.slice(0, 2), Math.max(0, tl.duration() - 0.2)); // "almost every bench is empty"
-  tl.addLabel('s0');
+  let at = tl.duration() + 0.9;
   for (let s = 1; s <= 4; s++) { // Aarav, Diya, Kabir, Sana
-    const at = next();
     swap(tl, scs[s - 1], scs[s], at);
     tick(rows[s - 1], at + 0.15);
     fill([seats[s + 1]], at + 0.4);
-    tl.addLabel(`s${s}`);
+    at += 1.6;
   }
-  let at = next(); // the montage
+  const beat = tl.duration() + 0.6; // a beat on Sana before the click
+  tl.addLabel('names', beat);
+  // one click: the montage, the full house, then the super
+  at = beat + 0.05;
   swap(tl, scs[4], scs[5], at);
-  rows.slice(4).forEach((r, i) => tick(r, at + 0.3 + i * 0.22));
-  fill(seats.slice(6, 16), at + 0.3, 0.12);
-  tl.addLabel('s5');
-  at = next(); // full house
+  rows.slice(4).forEach((r, i) => tick(r, at + 0.25 + i * 0.16));
+  fill(seats.slice(6, 16), at + 0.25, 0.08);
+  at += 2.2;
   swap(tl, scs[5], scs[6], at);
-  fill(seats.slice(16), at + 0.2, 0.06);
-  tl.addLabel('s6');
-  at = next(); // the super
-  tl.fromTo(sup, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, at);
-  tl.addLabel('s7');
+  fill(seats.slice(16), at + 0.2, 0.05);
+  at += 1.6;
+  tl.to(sup, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, at);
+  tl.addLabel('end');
 }
 
 /** Reel Life: a reference thumbnail plays its YouTube video in place; leaving the slide stops it. */
@@ -258,41 +257,26 @@ function quizPlay(tl, el, sig) {
   }, { signal: sig });
 }
 
-/** Report Card: the red pen writes the subjects no marksheet measures, a few per click, with the script beside it;
- *  then the card unrolls off the desk and the super comes up. */
+/** Report Card: on arrival the red pen writes every subject no marksheet measures (no clicks); one click unrolls
+ *  the card off the desk and brings up the super. */
 function reportcard(tl, el) {
   if (scrollMode) return;
   const pens = [...el.querySelectorAll('.grades li.pen')];
-  const vs = [...el.querySelectorAll('.v')];
   const card = el.querySelector('.card');
   const roll = el.querySelector('.roll');
   const sup = el.querySelector('.rcd-super');
-  const write = (li, at, fast = 1) => {
-    let t = at;
-    [...li.children].forEach((part, k) => {
-      const d = (k ? 0.22 : 0.55) / fast;
-      tl.to(part, { clipPath: 'inset(0 0% 0 0)', duration: d, ease: 'none' }, t);
-      t += d + 0.05;
-    });
-    return t;
-  };
-  const groups = [[], [0, 1], [2, 3], [4, 5, 6], [7, 8, 9, 10, 11]];
-  swap(tl, null, vs[0], Math.max(0, tl.duration() - 0.6));
-  tl.addLabel('r0');
-  groups.forEach((g, s) => {
-    if (!s) return;
-    const at = tl.duration() + 0.05;
-    swap(tl, vs[s - 1], vs[s], at);
-    let t = at + 0.35;
-    g.forEach((n) => (t = write(pens[n], t, s === 4 ? 2.4 : 1) + (s === 4 ? 0 : 0.15)));
-    tl.addLabel(`r${s}`);
-  });
-  const at = tl.duration() + 0.05; // it unrolls
-  swap(tl, vs[4], vs[5], at);
-  tl.to(card, { y: '-8vh', duration: 0.9, ease: 'power2.inOut' }, at);
-  tl.fromTo(roll, { height: 0 }, { height: '60vh', duration: 1.4, ease: 'power2.inOut', immediateRender: false }, at + 0.2);
-  tl.fromTo(sup, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', immediateRender: false }, at + 1.1);
-  tl.addLabel('r5');
+  let t = 1;
+  pens.forEach((li) => [...li.children].forEach((part, k) => {
+    const d = k ? 0.12 : 0.3;
+    tl.to(part, { clipPath: 'inset(0 0% 0 0)', duration: d, ease: 'none' }, t);
+    t += d;
+  }));
+  tl.addLabel('written');
+  const at = tl.duration() + 0.05; // the click: it unrolls
+  tl.to(card, { scale: 0.94, duration: 0.8, ease: 'power2.inOut' }, at); // shrinks from the top: the roll shows below
+  tl.to(roll, { height: '60vh', duration: 1.2, ease: 'power2.inOut' }, at + 0.15);
+  tl.to(sup, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, at + 0.6);
+  tl.addLabel('end');
 }
 
 /** What's Up: the Instagram reel loads only when its slide is near. */

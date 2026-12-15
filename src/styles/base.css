@@ -284,13 +284,13 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .room { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.8vh 0.6vw; padding: 1.8vh 1.4vw; border-radius: var(--radius); background: var(--card); }
 .room i { height: clamp(14px, 2.4vh, 28px); border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--navy) 14%, transparent); position: relative; }
 .shots { display: grid; min-height: 0; }
-.sc { grid-area: 1 / 1; display: grid; align-content: center; gap: 1.6vh; padding: 3vh 2.4vw; border-radius: var(--radius); background: var(--navy); color: #fff; visibility: hidden; }
+.sc { grid-area: 1 / 1; display: grid; align-content: center; gap: 1.6vh; padding: 3vh 2.4vw; border-radius: var(--radius); background: var(--navy); color: #fff; visibility: hidden; opacity: 0; }
 .sc .where { font: 700 12px var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: #F9A27C; }
 .sc .vis { font-size: clamp(15px, 1.2vw, 22px); line-height: 1.5; color: #DCE8EE; }
 .sc .say { font: 800 clamp(30px, 3.2vw, 62px) / 1.1 var(--font-display); color: #fff; }
 .sc .aud { font-size: clamp(13px, 0.95vw, 17px); color: #B9CFD9; }
 .sc .aud b { color: #fff; }
-.rc-super { grid-area: 2 / 1; align-self: stretch; display: grid; align-content: center; gap: 3vh; padding: 4vh 3vw; border-radius: var(--radius); background: var(--orange); color: #fff; visibility: hidden; position: relative; z-index: 2; }
+.rc-super { grid-area: 1 / 1; align-self: stretch; display: grid; align-content: center; gap: 3vh; padding: 4vh 3vw; border-radius: var(--radius); background: var(--orange); color: #fff; visibility: hidden; opacity: 0; position: relative; z-index: 2; }
 .super-line { font: 800 clamp(26px, 2.6vw, 52px) / 1.15 var(--font-display); text-wrap: balance; }
 .super-line em { font-style: normal; color: var(--navy); }
 .rc-super .cut-p, .rc-super.is-parent .cut-s { display: none; }
@@ -398,12 +398,10 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .grades li.pen em { font-style: normal; font-size: 0.85em; }
 .grades li.pen > * { clip-path: inset(0 100% 0 0); }
 .roll { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 0; background: linear-gradient(#FFFDF6, #F1ECDD 70%, #D9D2BE); border-radius: 0 0 50% 50% / 0 0 30% 30%; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18); }
-.rcd-side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2.4vh; min-height: 0; }
-.vo { display: grid; min-height: 0; align-items: center; }
-.v { grid-area: 1 / 1; display: grid; gap: 2vh; visibility: hidden; }
-.v .vis { font-size: clamp(15px, 1.2vw, 22px); line-height: 1.55; color: var(--text-2); }
-.v .say { font: 800 clamp(26px, 2.6vw, 52px) / 1.15 var(--font-display); color: var(--text); text-wrap: balance; }
-.rcd-super { display: grid; gap: 2vh; padding: 3vh 2.4vw; border-radius: var(--radius); background: var(--navy); color: #fff; visibility: hidden; }
+.rcd-side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 2.4vh; min-height: 0; }
+.rcd-say { font: 800 clamp(26px, 2.5vw, 50px) / 1.15 var(--font-display); color: var(--text); text-wrap: balance; align-self: center; }
+.rcd-vis { font-size: clamp(14px, 1.05vw, 19px); line-height: 1.55; color: var(--text-2); }
+.rcd-super { display: grid; gap: 2vh; padding: 3vh 2.4vw; border-radius: var(--radius); background: var(--navy); color: #fff; visibility: hidden; opacity: 0; }
 .rcd-super img { height: 40px; width: auto; justify-self: start; }
 .rcd-super .super-line em { color: var(--orange); }
 
@@ -446,7 +444,7 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .is-scroll .ring p { display: none; }
 .is-scroll .register { min-height: 60vh; }
 .is-scroll .shots { gap: 12px; }
-.is-scroll .sc, .is-scroll .rc-super, .is-scroll .v, .is-scroll .rcd-super { grid-area: auto; visibility: visible; }
+.is-scroll .sc, .is-scroll .rc-super, .is-scroll .rcd-super { grid-area: auto; visibility: visible; opacity: 1; }
 .is-scroll .reg-rows i { opacity: 1; }
 .is-scroll .room i { background: var(--orange); }
 .is-scroll .vlog-refs { height: auto; container-type: normal; }

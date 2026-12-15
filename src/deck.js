@@ -44,7 +44,10 @@ let playing = null;
 
 const snap = () => gsap.set(main, { y: -slides[index].offsetTop });
 
-function playTo(t, vars) {
+function playTo(t, vars = {}) {
+  // a click while a build is still playing means "move on", and stepping back is a rewind: both go quickly
+  // (time is short per slide)
+  if (playing?.isActive() || t < current.tl.time()) vars = { ...vars, duration: Math.min(Math.abs(t - current.tl.time()), 0.8) || 0.01 };
   playing?.kill();
   playing = null;
   if (reduced) current.tl.time(t);

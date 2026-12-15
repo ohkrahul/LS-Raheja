@@ -5,3 +5,6 @@ shots/
 .env*
 *.log
 scripts/_*.mjs
+
+.vercel
+.env*

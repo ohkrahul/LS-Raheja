@@ -29,3 +29,14 @@ Pitch: 16 Dec 2026; Hari sees it the evening before.
 - **Checks:** screenshots of every slide in all three looks (1920×945 Campus, 1440×900 Spotlight and Notebook); the
   showpieces played to the end; a quiz round scores and the arrows still drive the deck. Only console noise: the
   Instagram embed's own "unload" permission warnings.
+
+## Round 2 (15 Dec 2026, user): less clicking, limited time per slide
+- User: "too scrollable, don't add everything on scroll, some only… they will get limited time on each slide."
+- Roll Call: the four names now answer on arrival (no clicks); one click plays the montage, the full house and the
+  super. Report Card: the red pen writes every row on arrival; one click unrolls the card and brings up the super.
+  The script's six stacked panels on the Report Card are now one fixed quote plus a scene line (they overlapped).
+  The ambition (`#ask`) and the Venn's centre (`#whitespace`) no longer wait for a click.
+- deck.js: a click while a build is still playing, or a step back, finishes or rewinds within 0.8 s.
+- Bug fixed: after re-entering a slide from the next one and stepping back, the super stayed on screen (GSAP fromTo
+  with immediateRender:false doesn't undo after a jump to the end). Panels and supers now start hidden in CSS and use
+  plain to() tweens; no fromTo with immediateRender:false is left in slides.js.
