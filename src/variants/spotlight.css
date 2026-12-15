@@ -1,0 +1,32 @@
+/* Spotlight: the stage. Deep brand teal everywhere, white type, an orange spotlight glow and a teal rim. */
+html[data-variant='spotlight'] {
+  --p-bg: #0D4157; --p-text: #FFFFFF; --p-text2: #B9CFD9; --p-brand: #F05A28; --p-kicker: #F9A27C; --p-card: rgba(255, 255, 255, 0.07); --p-card-text: #FFFFFF; --p-line: rgba(255, 255, 255, 0.18); --p-on: #FFFFFF;
+  --t-bg: #082F40;
+  --o-bg: #0A3A4E; --o-brand: #F05A28; --o-kicker: #F9A27C; --o-text2: #DCE8EE; --o-line: rgba(240, 90, 40, 0.55);
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --track: -0.015em;
+}
+[data-variant='spotlight'] .slide::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 78% -8%, rgba(240, 90, 40, 0.22), transparent 70%), radial-gradient(ellipse 50% 50% at 0% 110%, rgba(12, 168, 191, 0.16), transparent 70%); }
+[data-variant='spotlight'] .slide > * { position: relative; }
+[data-variant='spotlight'] .slide > .open-pics, [data-variant='spotlight'] .slide > .sparks, [data-variant='spotlight'] .open-hint { position: absolute; }
+[data-variant='spotlight'] .slide[data-tone='orange']::before { background: radial-gradient(ellipse 46% 80% at 50% -20%, rgba(240, 90, 40, 0.5), transparent 72%), radial-gradient(ellipse 40% 40% at 50% 115%, rgba(12, 168, 191, 0.25), transparent 70%); }
+[data-variant='spotlight'] .breaker-title { text-transform: uppercase; letter-spacing: -0.02em; text-shadow: 0 0 60px rgba(240, 90, 40, 0.45); }
+[data-variant='spotlight'] h2 em { text-shadow: 0 0 40px rgba(240, 90, 40, 0.45); }
+[data-variant='spotlight'] :is(.goals li, .people li, .hhh .col, .beats li, .steps li, .segs li, .audit-note, .fmt-card, .qp-game) { box-shadow: inset 0 0 0 1px rgba(12, 168, 191, 0.35); }
+[data-variant='spotlight'] .ambition { background: rgba(240, 90, 40, 0.12); box-shadow: inset 0 0 0 2px var(--orange); }
+[data-variant='spotlight'] .fmt-tabs button[aria-selected='true'] { background: var(--orange); }
+[data-variant='spotlight'] .fmt-tabs button[aria-selected='true'] span { color: #FFE3D6; }
+[data-variant='spotlight'] .fmt-line em, [data-variant='spotlight'] .super-line em { color: #F9A27C; }
+[data-variant='spotlight'] .rc-super .super-line em { color: #0D4157; }
+[data-variant='spotlight'] .chart li i { background: rgba(185, 207, 217, 0.4); }
+[data-variant='spotlight'] .chart li.us i { background: var(--orange); box-shadow: 0 0 18px rgba(240, 90, 40, 0.6); }
+[data-variant='spotlight'] .ring { mix-blend-mode: normal; color: #fff; }
+[data-variant='spotlight'] .r1 { background: rgba(240, 90, 40, 0.34); box-shadow: inset 0 0 0 2px rgba(240, 90, 40, 0.6); }
+[data-variant='spotlight'] .r2 { background: rgba(12, 168, 191, 0.3); box-shadow: inset 0 0 0 2px rgba(12, 168, 191, 0.6); }
+[data-variant='spotlight'] .r3 { background: rgba(185, 207, 217, 0.18); box-shadow: inset 0 0 0 2px rgba(185, 207, 217, 0.45); }
+[data-variant='spotlight'] .sc { background: #072A3A; box-shadow: inset 0 0 0 1px rgba(12, 168, 191, 0.5); }
+[data-variant='spotlight'] .room i { background: rgba(255, 255, 255, 0.12); }
+[data-variant='spotlight'] .rcd-super { background: #072A3A; box-shadow: inset 0 0 0 2px var(--orange); }
+[data-variant='spotlight'] .cta span + span { color: #fff; }
+/* chapter opener: a spotlight sweeps across the stage */
+[data-variant='spotlight'] .fx i:nth-child(1) { top: -30vh; left: -40vw; width: 60vw; height: 160vh; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 214, 190, 0.5), rgba(240, 90, 40, 0.18) 45%, transparent 70%); filter: blur(10px); }

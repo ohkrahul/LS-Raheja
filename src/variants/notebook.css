@@ -1,0 +1,23 @@
+/* Notebook: the register page. Ruled paper, teal ink, an orange highlighter and handwritten notes (Caveat). */
+html[data-variant='notebook'] {
+  --p-bg: #FBFAF6; --p-card: #FFFFFF;
+  --t-bg: #EEF5F7; --t-text: #0D4157; --t-text2: #4A6070; --t-brand: #F05A28; --t-kicker: #C4511D; --t-card: #FFFFFF; --t-card-text: #0D4157; --t-line: rgba(13, 65, 87, 0.16); --t-on: #FFFFFF;
+  --o-bg: #FDF0E9; --o-text: #0D4157; --o-text2: #4A6070; --o-brand: #C4511D; --o-kicker: #C4511D; --o-card: #FFFFFF; --o-card-text: #0D4157; --o-line: rgba(196, 81, 29, 0.35); --o-on: #FFFFFF;
+  --card-shadow: 0 10px 30px rgba(13, 65, 87, 0.12);
+  --radius: 6px;
+}
+[data-variant='notebook'] .slide { background-image: linear-gradient(90deg, transparent calc(var(--gut) * 0.55), rgba(240, 90, 40, 0.45) calc(var(--gut) * 0.55), rgba(240, 90, 40, 0.45) calc(var(--gut) * 0.55 + 2px), transparent calc(var(--gut) * 0.55 + 2px)), repeating-linear-gradient(transparent 0 33px, rgba(12, 168, 191, 0.16) 33px 34px); }
+[data-variant='notebook'] .label { font-family: var(--font-hand); font-size: clamp(20px, 1.5vw, 28px); font-weight: 700; letter-spacing: 0; text-transform: none; }
+[data-variant='notebook'] h2 em, [data-variant='notebook'] .display em, [data-variant='notebook'] .fmt-line em { color: inherit; background: linear-gradient(transparent 52%, rgba(240, 90, 40, 0.38) 52%, rgba(240, 90, 40, 0.38) 90%, transparent 90%); padding: 0 0.08em; }
+[data-variant='notebook'] .breaker-title em { color: #C4511D; }
+[data-variant='notebook'] .open-line { font-family: var(--font-hand); font-size: clamp(30px, 2.8vw, 54px); color: #C4511D; font-weight: 700; }
+[data-variant='notebook'] :is(.goals li, .people li, .hhh .col, .beats li, .steps li, .segs li, .audit-note, .fmt-card, .qp-game, .qp-board li:not(.you)) { box-shadow: 0 1px 0 rgba(13, 65, 87, 0.08), 0 8px 20px rgba(13, 65, 87, 0.08); }
+[data-variant='notebook'] :is(.people li, .hhh .col, .beats li) { rotate: -0.6deg; }
+[data-variant='notebook'] :is(.people li, .hhh .col, .beats li):nth-child(even) { rotate: 0.7deg; }
+[data-variant='notebook'] .sparks li { font-family: var(--font-hand); font-size: clamp(20px, 1.5vw, 28px); font-weight: 700; box-shadow: none; color: #C4511D; }
+[data-variant='notebook'] .breaker-list li { box-shadow: inset 0 0 0 2px rgba(196, 81, 29, 0.4); background: #fff; }
+[data-variant='notebook'] .qp-opts button { background: #F3F5F6; }
+[data-variant='notebook'] .qp-board li:not(.you) { background: #fff; }
+[data-variant='notebook'] .open-pics img { border-radius: 2px; border-width: 10px 10px 34px; }
+/* chapter opener: a highlighter swipe */
+[data-variant='notebook'] .fx i:nth-child(1) { left: 6vw; right: 6vw; top: 44vh; height: 14vh; background: rgba(240, 90, 40, 0.38); border-radius: 4px 40px 6px 30px; transform-origin: 0 50%; rotate: -2deg; }
