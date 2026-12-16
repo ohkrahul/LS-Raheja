@@ -115,3 +115,8 @@ Raheja, a wide gap between the small copy and the poster). Body, lists, captions
 ~20% larger (base.css clamps). The Buzzer League copy keeps a step smaller (its column is narrow beside the poster and
 reel). Checked every slide played to the end at 1366×657, 1280×720, 1440×900 and 1920×945: no text runs off screen.
 
+
+## Cover (16 Dec 2026, Kruthika via WhatsApp)
+"this logo on the home page remove" + "lets not have those creatives in the beginning itself": the cover loses the
+shield + college/school name block and the three creatives; title, line and hint only. The loader no longer waits for
+cover photos (fonts only, as before).
