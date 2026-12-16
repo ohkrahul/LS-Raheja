@@ -74,9 +74,7 @@ export function go(n, { back = false, delay = 0.45 } = {}) {
   const first = index < 0;
   const prev = current;
   playing?.kill();
-  playing = null; // else playTo sees the killed tween as "still playing" and squeezes this slide's entrance into 0.8 s
   prev?.leave?.();
-  gsap.set('.fx i', { opacity: 0 }); // a chapter's bands, if left mid-sweep, mustn't ride along the glide
   index = n;
   slides.forEach((el, i) => (el.inert = i !== n));
   current = build(slides[n]);

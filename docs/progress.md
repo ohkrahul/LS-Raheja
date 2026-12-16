@@ -73,7 +73,7 @@ Pitch: 16 Dec 2026; Hari sees it the evening before.
   restored a copy of the list's HTML taken with the entrance's inline opacity 0. Now the same buttons are put back.
   Checked: all 40 slides visited twice, no content left hidden, no errors.
 
-## Motion pass (16 Dec 2026, Campus)
+## Motion pass (16 Dec 2026, Campus) — REVERTED the same day, see below
 
 User: "more animation … just how award winners website" → "everywhere plus the big moments". All in
 src/variants/campus.js (+ a few helpers in campus.css); other looks untouched.
@@ -91,3 +91,27 @@ src/variants/campus.js (+ a few helpers in campus.css); other looks untouched.
 - **Checks:** 1920×945 all 40 slides no errors; deck walked forward, back and forward again with nothing left hidden;
   hover-zoom opens after the wipes and swings; Roll Call still lands on Sana at ~6.6 s (timings unchanged); phone
   390 no sideways scroll; 1366×657 fine.
+- **Phones fix (16 Dec, user: "in mobile not proper"):** the chapter bands are a full-screen overlay, so on the phone's
+  scrolling page they swept blue/red blocks over whatever was on screen (often the slide before the chapter). Phones
+  now skip the bands; the title starts at once and the outline word slides in faster (1.2 s), so builds aren't squeezed.
+  Checked on an emulated iPhone 13 scrolling the whole page: no bands, no sideways scroll, no errors; cover fully in by ~1 s.
+
+## Reverted: motion pass removed (16 Dec 2026, user)
+
+User: "remove the new changes and animation … revert it … NO NEED THIS". campus.js, campus.css and deck.js are back to
+08dda07 exactly (the pre-motion version: content rises softly; chapter bands as before), and the poster shutters are
+gone from index.html. Everything in the motion pass above, including its phone and deck tweaks, is undone.
+Kept (not animation): **faster first load.** On a normal line the cover's three photos used to arrive after their
+entrance had played (10 Mbit: photos ~2.1 s, entrance from 1.6 s; 4 Mbit: ~5 s), because all 24 images (2.4 MB)
+downloaded at once. Later slides' images are now `loading="lazy"` (the next slide's still load while the current one
+shows), the cover photos are `fetchpriority="high"`, and the loader also waits for them (capped at 2.5 s).
+Production build, 10 Mbit: loader gone 1.05 s with the photos in (live was 1.23 s without them); 4 Mbit 2.4 s (was 3.05 s).
+Clicking through every slide at ~2.4 s a slide: every slide's images were in when it landed; a menu jump to a far slide
+loads its pictures within ~1 s.
+
+## Bigger type (16 Dec 2026, client via WhatsApp)
+"Kahi kahi jagah more empty space is visible. Thoda font size increase kar sakte hain kya?" (screenshot: Only at LS
+Raheja, a wide gap between the small copy and the poster). Body, lists, captions, labels, h2/h3 and card text are
+~20% larger (base.css clamps). The Buzzer League copy keeps a step smaller (its column is narrow beside the poster and
+reel). Checked every slide played to the end at 1366×657, 1280×720, 1440×900 and 1920×945: no text runs off screen.
+

@@ -27,6 +27,9 @@ async function start() {
   // which slides are light (dark header) depends on how the look paints the deck's three tones
   document.querySelectorAll('main > .slide').forEach((s) => (s.dataset.theme = v.light.includes(s.dataset.tone) ? 'light' : 'dark'));
   await document.fonts.ready;
+  // the cover's photos fly in as the loader lifts: wait for them too (capped, so a slow line never hangs here)
+  const pics = [...document.querySelectorAll('.open-pics img')].map((i) => i.decode().catch(() => {}));
+  await Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 2500))]);
   Object.assign(deck.config, { name: v.name, enter: v.enter, strike: v.strike });
   deck.config.switchVariant = () => {
     try {
