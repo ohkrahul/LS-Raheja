@@ -72,9 +72,9 @@ function formats(tl, el, sig) {
   tabs.forEach((b, k) => b.addEventListener('click', () => jump(el, k, starts[k]), { signal: sig }));
 }
 
-/** Roll Call: on arrival the campus wakes up and the first four names answer in turn (a tick in the register, where
- *  they answer from); one click plays the next four, the fast montage, the full campus and the super (student cut;
- *  the button switches to the parent cut). */
+/** Roll Call: on arrival the whole roll call plays by itself: the campus wakes up, every name answers in turn (a tick
+ *  in the register, where they answer from), the fast montage, the full campus and the super (student cut; the button
+ *  switches to the parent cut). No click stops, so one click or scroll moves on. */
 function rollcall(tl, el, sig) {
   const rows = [...el.querySelectorAll('.reg-rows li')];
   const scs = [...el.querySelectorAll('.sc')];
@@ -103,9 +103,9 @@ function rollcall(tl, el, sig) {
   // on arrival: "Attendance, please." and Aarav, Diya, Kabir, Sana answer, one after another (no clicks)
   swap(tl, null, scs[0], Math.max(0, tl.duration() - 0.6));
   call(1, 4, tl.duration() + 0.6, 1.2);
-  const beat = tl.duration() + 0.5; // a beat on Sana before the click
-  tl.addLabel('names', beat);
-  // one click: Rohan, Meera, Arjun, Zoya, the montage (the last three rows at once), the full campus, the super
+  const beat = tl.duration() + 0.5; // a beat on Sana
+  // then, still without a click (user: no step-by-step scrolling here): Rohan, Meera, Arjun, Zoya, the montage
+  // (the last three rows at once), the full campus, the super. One scroll moves on at any point.
   let at = call(5, 8, beat + 0.05, 1.15);
   swap(tl, scs[8], scs[9], at);
   rows.slice(8).forEach((r, i) => tick(r, at + 0.25 + i * 0.2));

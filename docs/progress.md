@@ -147,3 +147,4 @@ revisit work; no errors.
 - Storyboards: Roll Call 1–3 on rollcall-idea, Report Card 1–2 on reportcard-idea (replaces the little tilted progress-report card). Part 1 shows on arrival; each click or Part tab brings on the next frame (board() in slides.js); phones show all parts stacked.
 - Flag for Atharv: the Report Card frames (an MJDS film) show "L.S. Raheja College" on the report card and on the end card; frame 6's own caption says the end card carries the M.J. Jayant Dalal High School logo.
 - Summary slide before Thank you (Kruthika: "need a summary slide too"): the ambition, the insight, the idea, then the college and school plans as Hero / Hub / Hygiene, all in the deck's own titles. Deck: 42 slides.
+- Roll Call register (user: "too much scroll here"): no click stops now. The whole roll call plays by itself on arrival (all 11 names, montage, full campus, super) and one click or scroll moves on at any point.
