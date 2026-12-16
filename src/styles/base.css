@@ -415,21 +415,9 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .sign span { color: var(--text-2); font-weight: 600; }
 
 /* ---------- Look & feel (team, 16 Dec): palette, type, references ---------------------------------------- */
-.swatches { width: 56cqw; height: 88cqh; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(18, 59, 82, 0.14); box-shadow: var(--card-shadow); }
-.sw { flex: var(--f) 1 0; min-height: 0; margin: 0; display: flex; align-items: center; gap: 0.7em; padding: 0 calc(2.6 * var(--vw)); font: 700 clamp(15px, calc(1.35 * var(--vw)), 26px) var(--font-label); letter-spacing: 0.04em; text-transform: uppercase; }
-.sw span { font-weight: 500; opacity: 0.85; }
-.sw.ivory { background: var(--ivory); color: var(--red); }
-.sw.deep { background: var(--deep); color: var(--sky); }
-.sw.sky { background: var(--sky); color: var(--deep); }
-.sw.red { background: var(--red); color: var(--ivory); }
-.specimen { width: 52cqw; display: grid; gap: calc(0.8 * var(--vh)); color: var(--red); }
-.spec-head { display: flex; align-items: center; gap: 1.2em; color: var(--deep); margin-bottom: calc(1 * var(--vh)); }
-.spec-head::after { content: ''; flex: 1; height: 1px; background: var(--deep); }
-.spec-serif + .spec-head { margin-top: calc(5 * var(--vh)); }
-.spec-serif { font-family: var(--font-display); font-size: clamp(26px, calc(2.4 * var(--vw)), 46px); line-height: 1.25; }
-.spec-sans { font-family: var(--font-body); font-size: clamp(22px, calc(2.1 * var(--vw)), 40px); line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
-.lf-pics { display: flex; align-items: center; gap: 2cqw; }
-.lf-pics .frame { height: min(24cqw, 82cqh); aspect-ratio: var(--ar); }
+/* look & feel: Atharv's four boards (palette, fonts, two reference boards), 2 x 2 on one slide, hover to enlarge */
+.lf-grid { container-type: size; min-height: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: center; align-content: center; gap: 2.4cqh 1.6cqw; }
+.lf-grid .frame { height: min(48.8cqh, 49cqw / 1.778); aspect-ratio: 16 / 9; }
 
 /* ---------- Film storyboards: Part 1 on arrival, a click (or a tab) for the next ------------------------- */
 .board { display: grid; gap: calc(1.4 * var(--vh)); justify-items: start; }
@@ -445,6 +433,23 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .rc-idea .slide-head { grid-area: 1 / 1; }
 .rc-idea .rc-places { grid-area: 2 / 1; }
 .rc-idea .board { grid-area: 1 / 2 / 3; align-self: center; --bw: calc(44 * var(--vw)); }
+
+/* ---------- Summary (Kruthika, 16 Dec) ------------------------------------------------------------------ */
+.sum { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(2.4 * var(--vh)); min-height: 0; }
+.sum-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(1.4 * var(--vw)); }
+.sum-card { display: grid; align-content: start; gap: calc(1 * var(--vh)); padding: calc(2.4 * var(--vh)) calc(1.6 * var(--vw)); border-radius: var(--radius); background: var(--card); box-shadow: var(--card-shadow); }
+.sum-card.is-deep { background: var(--deep); color: var(--ivory); }
+.sum-k { font: 700 clamp(11px, calc(0.78 * var(--vw)), 15px) var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--kicker); }
+.sum-card.is-deep .sum-k { color: var(--sky); }
+.sum-v { font: 700 clamp(18px, calc(1.5 * var(--vw)), 29px) / 1.25 var(--font-display); }
+.sum-card.is-deep .sum-v { font-style: italic; }
+.sum-n { font-size: clamp(13px, calc(0.95 * var(--vw)), 18px); color: rgba(255, 243, 223, 0.75); }
+.sum-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(1.4 * var(--vw)); min-height: 0; }
+.sum-plan { display: grid; align-content: start; gap: calc(2.4 * var(--vh)); padding: calc(4 * var(--vh)) calc(1.6 * var(--vw)); border-radius: var(--radius); border: 1px solid rgba(18, 59, 82, 0.16); }
+.sum-plan h3 { color: var(--deep); font-size: clamp(20px, calc(1.75 * var(--vw)), 34px); }
+.sum-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(1.2 * var(--vw)); }
+.sum-cols b { display: block; padding-bottom: calc(0.8 * var(--vh)); margin-bottom: calc(0.8 * var(--vh)); border-bottom: 2px solid var(--red); font: 700 clamp(17px, calc(1.4 * var(--vw)), 27px) var(--font-display); color: var(--red); }
+.sum-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(1.3 * var(--vh)); font-size: clamp(14px, calc(1.15 * var(--vw)), 22px); line-height: 1.35; color: var(--text); }
 
 /* ---------- Narrower laptops --------------------------------------------------------------------------------- */
 @media (max-width: 1279px) {
@@ -495,7 +500,6 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .is-scroll .board-frames figure { grid-area: auto; }
 .is-scroll .board-frames figure + figure { visibility: visible; opacity: 1; }
 .is-scroll .board-tabs { display: none; }
-.is-scroll :is(.swatches, .specimen, .lf-pics) { width: 100%; }
-.is-scroll .swatches { height: 420px; }
-.is-scroll .lf-pics { flex-direction: column; }
-.is-scroll .lf-pics figure, .is-scroll .lf-pics .frame { width: 100%; height: auto; }
+.is-scroll .lf-grid { container-type: normal; grid-template-columns: 1fr; gap: 12px; }
+.is-scroll .lf-grid .frame { height: auto; width: 100%; }
+.is-scroll :is(.sum-top, .sum-plans, .sum-cols) { grid-template-columns: 1fr; }

@@ -143,6 +143,7 @@ revisit work; no errors.
 - Parked: a "Look & feel" section before the films with Atharv's palette, fonts and two reference boards (files in the project folder).
 
 ## Look & feel + film storyboards (16 Dec 2026, Atharv via WhatsApp)
-- Three new slides before the films (after "Hero, hub and hygiene"): lf-colour (the four swatches in their proportions, Atharv's palette text), lf-type (live Playfair Display + Manrope specimens, his typography text), lf-refs (his two reference boards, cropped from Reference.png / Reference_02.png to public/img/lf-refs-1/2.webp, hover to enlarge). The deck is now 43 slides: Roll Call moves from 13 to 16, Admission videos from 18 to 21.
+- One "Look & feel" slide before the films (after "Hero, hub and hygiene"), id look-feel: Atharv's four images only, 2 x 2, hover to enlarge (user: "only four images, one slide"). public/img/lf-colour, lf-type, lf-refs-1, lf-refs-2 (.webp). The deck is now 41 slides: Roll Call 14, Admission videos 19.
 - Storyboards: Roll Call 1–3 on rollcall-idea, Report Card 1–2 on reportcard-idea (replaces the little tilted progress-report card). Part 1 shows on arrival; each click or Part tab brings on the next frame (board() in slides.js); phones show all parts stacked.
 - Flag for Atharv: the Report Card frames (an MJDS film) show "L.S. Raheja College" on the report card and on the end card; frame 6's own caption says the end card carries the M.J. Jayant Dalal High School logo.
+- Summary slide before Thank you (Kruthika: "need a summary slide too"): the ambition, the insight, the idea, then the college and school plans as Hero / Hub / Hygiene, all in the deck's own titles. Deck: 42 slides.
