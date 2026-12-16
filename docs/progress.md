@@ -132,3 +132,4 @@ revisit work; no errors.
 - Dhanya: removed "There's more than one way to shine." from the cover ("let's not give it away in the start"); the line stays later in the deck.
 - User: cover title centred (star above it); the 11 place chips now ring the title across the full slide; hint centred. Phones: chips centred under the title.
 - Atharv: "LS Raheja Video 6" replaces Video 5 on slide 18 (admission-videos). Re-encoded 720p CRF 25, 78 MB → 10.7 MB, same file name admission-film.mp4. Opening frame unchanged, so the poster stays.
+- Follow-up (user, same day): the place capsules are removed from the cover too (they gave the idea away early). The cover is now the centred title, a twinkling star and a soft glow. The cover() build in slides.js is gone with them.
