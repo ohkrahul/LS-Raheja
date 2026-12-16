@@ -5,13 +5,13 @@ html[data-variant='campus'] {
 }
 /* soft rings behind the breakers, the cover and the thank-you */
 [data-variant='campus'] .breaker::after, [data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after {
-  content: ''; position: absolute; right: -12vw; bottom: -30vh; width: 64vw; aspect-ratio: 1; border-radius: 50%;
+  content: ''; position: absolute; right: calc(-12 * var(--vw)); bottom: calc(-30 * var(--vh)); width: calc(64 * var(--vw)); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(255, 255, 255, 0.09) 0 60%, transparent 60.2%);
   pointer-events: none;
 }
-[data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after { background: radial-gradient(circle, rgba(111, 168, 199, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(111, 168, 199, 0.08) 0 60%, transparent 60.2%); left: -20vw; right: auto; }
+[data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after { background: radial-gradient(circle, rgba(111, 168, 199, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(111, 168, 199, 0.08) 0 60%, transparent 60.2%); left: calc(-20 * var(--vw)); right: auto; }
 /* chapter opener: three brand bands sweep across */
-[data-variant='campus'] .fx i { left: 0; right: 0; height: 34vh; transform-origin: 0 50%; }
+[data-variant='campus'] .fx i { left: 0; right: 0; height: calc(34 * var(--vh)); transform-origin: 0 50%; }
 [data-variant='campus'] .fx i:nth-child(1) { top: 0; background: #123B52; }
-[data-variant='campus'] .fx i:nth-child(2) { top: 33vh; background: #6FA8C7; }
-[data-variant='campus'] .fx i:nth-child(3) { top: 66vh; background: #D0121E; }
+[data-variant='campus'] .fx i:nth-child(2) { top: calc(33 * var(--vh)); background: #6FA8C7; }
+[data-variant='campus'] .fx i:nth-child(3) { top: calc(66 * var(--vh)); background: #D0121E; }

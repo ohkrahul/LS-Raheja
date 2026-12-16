@@ -133,3 +133,11 @@ revisit work; no errors.
 - User: cover title centred (star above it); the 11 place chips now ring the title across the full slide; hint centred. Phones: chips centred under the title.
 - Atharv: "LS Raheja Video 6" replaces Video 5 on slide 18 (admission-videos). Re-encoded 720p CRF 25, 78 MB → 10.7 MB, same file name admission-film.mp4. Opening frame unchanged, so the poster stays.
 - Follow-up (user, same day): the place capsules are removed from the cover too (they gave the idea away early). The cover is now the centred title, a twinkling star and a soft glow. The cover() build in slides.js is gone with them.
+
+## Same layout on every desktop (16 Dec 2026, user + Dhanya's laptop photos)
+- Deck mode now lays every slide out on a page 1920 wide and at least 945 tall, then zooms the page (CSS zoom on html) to fit the window. A 1366 or 1280 laptop shows exactly what a 1920 desktop shows, only smaller. Phones (scroll mode) are unchanged.
+- How: every vw/vh in base.css and campus.css became `var(--vw)` / `var(--vh)`. They default to 1vw / 1vh (phones); deck.js `fit()` sets them to page px and adds html.is-stage. The narrow-laptop media rule is off in stage mode. zoom.js and the quiz board's re-sort divide screen px by `stage.z`; the report card's unroll uses `stage.h`.
+- This fixes Dhanya's two photos (the report-card quote over its paragraph, the Roll Call card crowding the slide on her laptop).
+- Roll Call register: rows size to their names (smaller hand font) instead of stretching to the bottom of the screen; the stage ends well above the presenter bar.
+- Checked: all 40 slides at 1280×720 and 1536×730 match 1920; hover-to-enlarge lands right at 1366; phone 390 unchanged.
+- Parked: a "Look & feel" section before the films with Atharv's palette, fonts and two reference boards (files in the project folder).

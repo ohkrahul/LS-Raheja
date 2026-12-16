@@ -17,6 +17,24 @@ const modeQuery = matchMedia('(max-width: 899px), (max-height: 559px), (orientat
 export const scrollMode = modeQuery.matches;
 document.documentElement.classList.toggle('is-scroll', scrollMode);
 
+/** Deck mode lays every slide out on a page 1920 wide and at least 945 tall (in CSS px), then zooms the page to
+ *  fit the window: a 1366 laptop shows exactly what a 1920 desktop shows, only smaller. `stage.z` is the zoom;
+ *  pointer and getBoundingClientRect() numbers are screen px, so divide by it before using them as CSS px. */
+export const stage = { z: 1, h: innerHeight };
+const fit = () => {
+  if (scrollMode) return;
+  const root = document.documentElement;
+  stage.z = Math.min(innerWidth / 1920, innerHeight / 945);
+  stage.h = innerHeight / stage.z;
+  root.classList.add('is-stage');
+  root.style.zoom = stage.z;
+  root.style.setProperty('--vw', `${innerWidth / stage.z / 100}px`);
+  root.style.setProperty('--vh', `${stage.h / 100}px`);
+  root.style.setProperty('--dvh', `${stage.h / 100}px`);
+};
+fit();
+addEventListener('resize', fit);
+
 const main = document.querySelector('main');
 const slides = [...document.querySelectorAll('main > .slide')];
 const builds = new Map();

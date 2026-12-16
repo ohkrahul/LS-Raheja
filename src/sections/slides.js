@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { slide, scrollMode, reduced, jump } from '../deck.js';
+import { slide, scrollMode, reduced, jump, stage } from '../deck.js';
 import { hoverZoom } from '../zoom.js';
 
 // Every slide's build: the shared behaviour (videos play while it's on, pictures enlarge on hover) plus its own.
@@ -185,7 +185,7 @@ function quizPlay(tl, el, sig) {
     const items = [...board.children];
     const before = new Map(items.map((li) => [li, li.getBoundingClientRect().top]));
     sort();
-    items.forEach((li) => gsap.from(li, { y: before.get(li) - li.getBoundingClientRect().top, duration: 0.6, ease: 'power3.out' }));
+    items.forEach((li) => gsap.from(li, { y: (before.get(li) - li.getBoundingClientRect().top) / stage.z, duration: 0.6, ease: 'power3.out' }));
   };
   const reset = () => {
     i = 0; score = 0; phase = 'ready';
@@ -269,7 +269,7 @@ function reportcard(tl, el) {
   tl.addLabel('written');
   const at = tl.duration() + 0.05; // the click: it unrolls
   tl.to(card, { scale: 0.94, duration: 0.8, ease: 'power2.inOut' }, at); // shrinks from the top: the roll shows below
-  tl.to(roll, { height: '60vh', duration: 1.2, ease: 'power2.inOut' }, at + 0.15);
+  tl.to(roll, { height: stage.h * 0.6, duration: 1.2, ease: 'power2.inOut' }, at + 0.15);
   tl.to(sup, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, at + 0.6);
   tl.addLabel('end');
 }

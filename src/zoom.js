@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { scrollMode, reduced } from './deck.js';
+import { scrollMode, reduced, stage } from './deck.js';
 
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -30,8 +30,8 @@ export function hoverZoom(slideEl, items, grow, { onOpen } = {}) {
     el.style.transform = 'none';
     const r = el.getBoundingClientRect();
     el.style.transform = keep;
-    const top = header.offsetHeight + 12;
-    const room = innerHeight - top - 76; // keeps clear of the presenter bar at the bottom
+    const top = header.getBoundingClientRect().bottom + 12;
+    const room = innerHeight - top - 76 * stage.z; // keeps clear of the presenter bar at the bottom
     const s = Math.min((innerWidth * 0.9) / r.width, room / r.height);
     const W = r.width * s, H = r.height * s, m = 12;
     let X = (innerWidth - W) / 2, Y = top + (room - H) / 2;
@@ -41,7 +41,7 @@ export function hoverZoom(slideEl, items, grow, { onOpen } = {}) {
     item.classList.add('is-zoomed');
     slideEl.classList.add('is-zoom');
     onOpen?.();
-    gsap.to(el, { x: X - r.left, y: Y - r.top, scale: s, transformOrigin: '0 0', duration: dur, ease: 'expo.out', overwrite: true });
+    gsap.to(el, { x: (X - r.left) / stage.z, y: (Y - r.top) / stage.z, scale: s, transformOrigin: '0 0', duration: dur, ease: 'expo.out', overwrite: true });
   };
   const hide = (instant) => {
     clearTimeout(timer);
