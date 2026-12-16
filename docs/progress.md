@@ -127,3 +127,8 @@ Call script as chips around a twinkling star ("more than one way to shine"). Chi
 depth and light up on hover; left alone they light up one by one (1.5 s), so the cover is never still on a projector.
 Phones: the places wrap under the line, still lighting in turn. Checked 1920×945, 1366×657, 390; hover, drift and a
 revisit work; no errors.
+
+## Cover centred + new film cut (16 Dec 2026, Dhanya + Atharv via WhatsApp)
+- Dhanya: removed "There's more than one way to shine." from the cover ("let's not give it away in the start"); the line stays later in the deck.
+- User: cover title centred (star above it); the 11 place chips now ring the title across the full slide; hint centred. Phones: chips centred under the title.
+- Atharv: "LS Raheja Video 6" replaces Video 5 on slide 18 (admission-videos). Re-encoded 720p CRF 25, 78 MB → 10.7 MB, same file name admission-film.mp4. Opening frame unchanged, so the poster stays.
