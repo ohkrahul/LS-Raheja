@@ -135,6 +135,19 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .open-title { font-size: clamp(56px, 6.4vw, 140px); line-height: 0.98; }
 .open-line { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 1.9vw, 36px); color: var(--text-2); }
 .open-hint { position: absolute; left: var(--gut); bottom: 5vh; }
+/* the cover's right side: the campus places from the Roll Call script, a constellation around one star ("more than
+   one way to shine"). They drift with the pointer and light up on hover; left alone they light up one by one. */
+.open-stars { position: absolute; right: var(--gut); top: calc(var(--hdr) + 5vh); bottom: 9vh; width: 46vw; }
+.open-stars::before { content: ''; position: absolute; left: 50%; top: 50%; width: 34vw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(111, 168, 199, 0.28), rgba(111, 168, 199, 0.08) 45%, transparent 70%); }
+.open-star { position: absolute; left: 50%; top: 50%; width: clamp(70px, 8vw, 150px); translate: -50% -50%; fill: var(--ivory); filter: drop-shadow(0 0 24px rgba(111, 168, 199, 0.9)); animation: twinkle 3.4s ease-in-out infinite; }
+.open-stars ul { position: absolute; inset: 0; }
+.open-stars li { position: absolute; left: var(--x); top: var(--y); }
+.open-stars span { display: block; white-space: nowrap; translate: -50% -50%; padding: 0.62em 1.15em; border-radius: 999px; background: rgba(255, 243, 223, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 243, 223, 0.2); color: rgba(255, 243, 223, 0.82); font: 600 clamp(13px, 1.02vw, 19px) var(--font-label); animation: drift 6s ease-in-out var(--d) infinite; transition: background 0.35s, color 0.35s, box-shadow 0.35s, scale 0.35s var(--ease); cursor: default; }
+.open-stars span::before { content: '\2726'; margin-right: 0.5em; color: var(--sky); transition: color 0.35s; }
+.open-stars li:hover span, .open-stars:not(:hover) li.is-lit span { background: var(--ivory); color: var(--deep); scale: 1.08; box-shadow: 0 0 0 7px rgba(111, 168, 199, 0.22), 0 14px 34px rgba(0, 0, 0, 0.3); }
+.open-stars li:hover span::before, .open-stars:not(:hover) li.is-lit span::before { color: var(--red); }
+@keyframes drift { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 9px); } }
+@keyframes twinkle { 0%, 100% { scale: 1; rotate: 0deg; opacity: 0.95; } 50% { scale: 1.12; rotate: 12deg; opacity: 1; } }
 
 /* ---------- The ask ------------------------------------------------------------------------- */
 .ask h2 { max-width: 24ch; font-size: clamp(32px, 3.3vw, 64px); }
@@ -431,6 +444,11 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .is-scroll .open { min-height: 100svh; justify-content: center; }
 .is-scroll .open-copy { max-width: none; }
 .is-scroll .open-hint { display: none; }
+.is-scroll .open-stars { position: relative; inset: auto; width: 100%; margin-top: 2vh; }
+.is-scroll .open-stars::before, .is-scroll .open-star { display: none; }
+.is-scroll .open-stars ul { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
+.is-scroll .open-stars li { position: static; }
+.is-scroll .open-stars span { translate: none; animation: none; font-size: 13px; }
 .is-scroll .breaker-title, .is-scroll .shine-line { font-size: 13vw; }
 .is-scroll :is(.ask-body, .goals, .people, .charts, .audit-body, .insight, .insight-figs, .fmt-stage, .clubs-body, .hhh, .rc-stage, .vlog, .qp-stage, .pod-body, .segs, .rcd-stage, .split, .reel-slide, .quiz, .qp-opts) { display: flex; flex-direction: column; container-type: normal; gap: 18px; }
 .is-scroll .people li, .is-scroll .hhh .col, .is-scroll .fmt-card { min-height: 0; }

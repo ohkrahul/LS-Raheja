@@ -274,7 +274,23 @@ function reportcard(tl, el) {
   tl.addLabel('end');
 }
 
-const own = { ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard };
+/** The cover's constellation: places drift with the pointer (each at its own depth) and light up on hover; left
+ *  alone, they light up one by one so the cover is never still on a projector. */
+function cover(tl, el, sig) {
+  const chips = [...el.querySelectorAll('.open-stars li')];
+  if (!reduced) tl.from(chips, { opacity: 0, scale: 0.4, duration: 0.7, ease: 'back.out(2)', stagger: { each: 0.05, from: 'random' } }, 0.35);
+  let k = 0;
+  const lit = setInterval(() => chips.forEach((c, i) => c.classList.toggle('is-lit', i === k % chips.length)) || k++, 1500);
+  sig.addEventListener('abort', () => clearInterval(lit));
+  if (scrollMode || reduced || !matchMedia('(hover: hover)').matches) return;
+  const move = chips.map((c) => [gsap.quickTo(c, 'x', { duration: 1.4, ease: 'power3' }), gsap.quickTo(c, 'y', { duration: 1.4, ease: 'power3' }), +c.style.getPropertyValue('--z')]);
+  addEventListener('pointermove', (e) => {
+    const dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5;
+    move.forEach(([x, y, z]) => (x(dx * z * -40), y(dy * z * -28)));
+  }, { signal: sig });
+}
+
+const own = { open: cover, ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard };
 
 /** Videos run only while their slide is on; they load only when it is near. */
 function videos(tl, el) {

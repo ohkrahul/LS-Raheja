@@ -120,3 +120,10 @@ reel). Checked every slide played to the end at 1366×657, 1280×720, 1440×900 
 "this logo on the home page remove" + "lets not have those creatives in the beginning itself": the cover loses the
 shield + college/school name block and the three creatives; title, line and hint only. The loader no longer waits for
 cover photos (fonts only, as before).
+
+## Interactive cover (16 Dec 2026, user: "right side space is black … people will judge")
+No logo and no creatives (Kruthika), so the right side is now a constellation: the eleven campus places from the Roll
+Call script as chips around a twinkling star ("more than one way to shine"). Chips drift with the pointer at their own
+depth and light up on hover; left alone they light up one by one (1.5 s), so the cover is never still on a projector.
+Phones: the places wrap under the line, still lighting in turn. Checked 1920×945, 1366×657, 390; hover, drift and a
+revisit work; no errors.
