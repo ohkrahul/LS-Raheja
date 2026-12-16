@@ -72,3 +72,22 @@ Pitch: 16 Dec 2026; Hari sees it the evening before.
   faster: 1.2 s each on arrival, 1.15 s after the click. (2) Vlog thumbnails invisible on a return visit: leaving
   restored a copy of the list's HTML taken with the entrance's inline opacity 0. Now the same buttons are put back.
   Checked: all 40 slides visited twice, no content left hidden, no errors.
+
+## Motion pass (16 Dec 2026, Campus)
+
+User: "more animation … just how award winners website" → "everywhere plus the big moments". All in
+src/variants/campus.js (+ a few helpers in campus.css); other looks untouched.
+- **Everywhere:** headlines rise line by line out of a mask at a slight angle (SplitText, reverted when the slide
+  leaves); small labels open their letter-spacing; cards, columns and list items tip up in 3D; each picture gets one
+  of four entrances (wipe from the left, from below, a 3D swing, wipe from the right), rotating with the slide so
+  neighbours differ, and the photo settles from a slight zoom. Everything starts within ~0.8 s; a click mid-build
+  still finishes it.
+- **Big moments:** cover photos fly in at angles and stack (whole cover ~1.5 s; user found the first cut slow); breaker titles and "Thank you" come in letter by letter;
+  each breaker's word slides in behind it as a giant outline; Report Card Reimagined (4 panels) and Our Promise (2)
+  appear panel by panel as shutters lift (`data-shutters="n"` on the figure).
+- **Engine fixes found while testing (deck.js):** (1) jumping away mid-build (menu) left the previous slide's killed
+  tween looking "active", so the next slide's entrance was squeezed into 0.8 s; now cleared. (2) Leaving a breaker
+  mid-sweep froze its bands on screen during the glide; they're hidden on every slide change.
+- **Checks:** 1920×945 all 40 slides no errors; deck walked forward, back and forward again with nothing left hidden;
+  hover-zoom opens after the wipes and swings; Roll Call still lands on Sana at ~6.6 s (timings unchanged); phone
+  390 no sideways scroll; 1366×657 fine.
