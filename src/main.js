@@ -1,8 +1,7 @@
-import '@fontsource/montserrat/500.css';
-import '@fontsource/montserrat/700.css';
-import '@fontsource/montserrat/800.css';
-import '@fontsource/open-sans/400.css';
-import '@fontsource/open-sans/600.css';
+// the LS Raheja brand system (16 Dec): Playfair Display for headings, Manrope for text
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/caveat/600.css';
 import '@fontsource/caveat/700.css';
 import './styles/base.css';

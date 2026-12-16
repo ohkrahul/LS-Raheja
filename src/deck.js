@@ -99,7 +99,9 @@ export function go(n, { back = false, delay = 0.45 } = {}) {
 
 export function next() {
   if (busy) return;
-  if (stop < current.stops.length - 1) return playTo(current.stops[++stop]);
+  // a click while a build is still playing finishes it quickly; the next click plays the next step (an early click
+  // used to race through every remaining step at once, e.g. the whole Roll Call). On a slide's last step it moves on.
+  if (stop < current.stops.length - 1) return playTo(current.stops[playing?.isActive() ? stop : ++stop]);
   go(index + 1);
 }
 

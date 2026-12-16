@@ -10,9 +10,9 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
-    "@fontsource/montserrat": "^5.3.1",
-    "@fontsource/open-sans": "^5.3.1",
     "gsap": "^3.15.1"
   },
   "devDependencies": {

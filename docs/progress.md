@@ -40,3 +40,35 @@ Pitch: 16 Dec 2026; Hari sees it the evening before.
 - Bug fixed: after re-entering a slide from the next one and stepping back, the super stayed on screen (GSAP fromTo
   with immediateRender:false doesn't undo after a jump to the end). Panels and supers now start hidden in CSS and use
   plain to() tweens; no fromTo with immediateRender:false is left in slides.js.
+
+## Round 3 (16 Dec 2026): updated deck, revised creatives, the brand system, Campus only
+- **Source deck is now "LS Raheja Creative (1).pptx" (41 slides).** Diffed against the 15 Dec deck with
+  thums-up/scripts/deck-diff.py. 40 site slides now.
+- **Roll Call (deck 12–15):** new idea line. The old story slide (four beats) is gone; the idea slide shows the
+  script's places instead (our layout, words from the script). The script is rewritten: "Attendance, please.", eight
+  names (Aarav, Diya, Kabir, Sana, Rohan, Meera, Arjun, Zoya), a fast montage, a full campus. The empty classroom
+  filling up is gone, and so are the benches on the slide. On arrival four names answer; one click plays the rest.
+- **What's Up (deck 26):** the deck now carries the news reel itself (media5), so it plays from /video/news-ref.mp4.
+  The Instagram embed is gone; the Instagram link stays.
+- **The school (deck 27–40):** the breaker loses its subline. New slides: social content approach (Hero / Hub / Hygiene
+  with goal and description) plus the deck's three focus copies (the other two columns greyed; on phones only the
+  focused column shows); Report Card Reimagined key visuals; Wait, That's A Lesson?; Bell to Bell; Our Promise To
+  Every Child; Dear MJDS; Teacher's Take. Deck fix: "establish the school's identity" → "establishes".
+- **Revised creatives (Atharv, WhatsApp 15 Dec):** slide 16 The Buzzer League poster (quiz-faceoff), 18 the agency's
+  first campus cut "LS Raheja Video 5" (re-encoded 720p CRF 25, 77 MB → 9.9 MB, admission-film.mp4; replaces the
+  third-party reference), 22 podcast thumbnail, 24 Only at Raheja, 25 Student Spotlight. Converted to WebP by hand;
+  extract-deck.py no longer pulls the deck's older versions. The source files sit in the project root, gitignored.
+- **Brand system (Atharv):** warm ivory #FFF3DF dominant, deep blue #123B52, fresh sky blue #6FA8C7, crimson #D0121E
+  as a minimal accent; Playfair Display (headings, italics for emphasis) + Manrope (text). base.css tokens renamed to
+  --deep / --sky / --red / --ivory; small labels use #3E7597 (the sky blue deepened to read on ivory). Montserrat and
+  Open Sans removed.
+- **Campus only:** the client picked Campus, so only it was restyled and checked. Spotlight and Notebook still load and
+  pick up the new fonts, but keep their own old palettes; not reviewed.
+- **Checks:** campus at 1920×945, all 40 slides, no console errors; phone 390 has no sideways scroll; Roll Call plays
+  (arrival four ticks, one click to the super, step back clean).
+- **Fixes after review (16 Dec, user):** (1) Roll Call "doesn't animate properly": a click during the opening
+  sequence raced through every remaining step in under a second. deck.js now treats a click during a build as "finish
+  this build" when a later step exists; the next click plays the next step (Report Card benefits too). Names come
+  faster: 1.2 s each on arrival, 1.15 s after the click. (2) Vlog thumbnails invisible on a return visit: leaving
+  restored a copy of the list's HTML taken with the entrance's inline opacity 0. Now the same buttons are put back.
+  Checked: all 40 slides visited twice, no content left hidden, no errors.

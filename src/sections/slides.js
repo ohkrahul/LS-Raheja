@@ -6,7 +6,6 @@ import { hoverZoom } from '../zoom.js';
 // A label in a timeline is a click stop (deck.js). Listeners go on `sig`, which is aborted when the slide leaves.
 
 const slides = [...document.querySelectorAll('main > .slide')];
-const ORANGE = '#F05A28';
 
 /** Counts every `.n[data-to]` on the slide up from 0. */
 function counters(tl, el, at = 0.5) {
@@ -73,11 +72,11 @@ function formats(tl, el, sig) {
   tabs.forEach((b, k) => b.addEventListener('click', () => jump(el, k, starts[k]), { signal: sig }));
 }
 
-/** Roll Call: on arrival the four names answer in turn (tick, where they answer from, a bench fills); one click
- *  plays the montage, the full house and the super (student cut; the button switches to the parent cut). */
+/** Roll Call: on arrival the campus wakes up and the first four names answer in turn (a tick in the register, where
+ *  they answer from); one click plays the next four, the fast montage, the full campus and the super (student cut;
+ *  the button switches to the parent cut). */
 function rollcall(tl, el, sig) {
   const rows = [...el.querySelectorAll('.reg-rows li')];
-  const seats = [...el.querySelectorAll('.room i')];
   const scs = [...el.querySelectorAll('.sc')];
   const sup = el.querySelector('.rc-super');
   const cut = el.querySelector('.cut-btn');
@@ -89,53 +88,49 @@ function rollcall(tl, el, sig) {
   if (scrollMode) return;
 
   const tick = (row, at) => {
-    tl.to(row, { backgroundColor: 'rgba(240, 90, 40, 0.1)', duration: 0.3 }, at);
+    tl.to(row, { backgroundColor: 'rgba(208, 18, 30, 0.08)', duration: 0.3 }, at);
     tl.to(row.querySelector('i'), { opacity: 1, duration: 0.3, ease: 'power2.out' }, at + 0.1);
   };
-  const fill = (list, at, each = 0.05) => tl.to(list, { backgroundColor: ORANGE, duration: 0.25, stagger: each }, at);
-  const next = () => tl.duration() + 0.05;
+  // scs: 0 campus wakes up, 1-8 the eight names, 9 the fast montage, 10 the full campus
+  const call = (from, to, at, each) => {
+    for (let s = from; s <= to; s++, at += each) {
+      swap(tl, scs[s - 1], scs[s], at);
+      tick(rows[s - 1], at + 0.15);
+    }
+    return at;
+  };
 
-  // on arrival: the register opens and the four names answer, one after another (no clicks)
+  // on arrival: "Attendance, please." and Aarav, Diya, Kabir, Sana answer, one after another (no clicks)
   swap(tl, null, scs[0], Math.max(0, tl.duration() - 0.6));
-  fill(seats.slice(0, 2), Math.max(0, tl.duration() - 0.2)); // "almost every bench is empty"
-  let at = tl.duration() + 0.9;
-  for (let s = 1; s <= 4; s++) { // Aarav, Diya, Kabir, Sana
-    swap(tl, scs[s - 1], scs[s], at);
-    tick(rows[s - 1], at + 0.15);
-    fill([seats[s + 1]], at + 0.4);
-    at += 1.6;
-  }
-  const beat = tl.duration() + 0.6; // a beat on Sana before the click
+  call(1, 4, tl.duration() + 0.6, 1.2);
+  const beat = tl.duration() + 0.5; // a beat on Sana before the click
   tl.addLabel('names', beat);
-  // one click: the montage, the full house, then the super
-  at = beat + 0.05;
-  swap(tl, scs[4], scs[5], at);
-  rows.slice(4).forEach((r, i) => tick(r, at + 0.25 + i * 0.16));
-  fill(seats.slice(6, 16), at + 0.25, 0.08);
-  at += 2.2;
-  swap(tl, scs[5], scs[6], at);
-  fill(seats.slice(16), at + 0.2, 0.05);
-  at += 1.6;
+  // one click: Rohan, Meera, Arjun, Zoya, the montage (the last three rows at once), the full campus, the super
+  let at = call(5, 8, beat + 0.05, 1.15);
+  swap(tl, scs[8], scs[9], at);
+  rows.slice(8).forEach((r, i) => tick(r, at + 0.25 + i * 0.2));
+  at += 1.8;
+  swap(tl, scs[9], scs[10], at);
+  at += 1.2;
   tl.to(sup, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, at);
   tl.addLabel('end');
 }
 
 /** Reel Life: a reference thumbnail plays its YouTube video in place; leaving the slide stops it. */
 function vlog(tl, el, sig) {
-  const list = el.querySelector('.vlog-refs ul');
-  const html = list.innerHTML;
-  const bind = () => list.querySelectorAll('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+  const played = [];
+  el.querySelectorAll('[data-yt]').forEach((b) => b.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
     f.title = b.getAttribute('aria-label');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     b.replaceWith(f);
+    played.push([f, b]);
   }, { signal: sig }));
-  bind();
-  return () => {
-    list.innerHTML = html; // stops any playing video
-  };
+  // leaving puts the same thumbnails back (stops any playing video). Restoring a copy of the list's HTML brought back
+  // the entrance animation's inline opacity: 0, so on every later visit the thumbnails stayed invisible.
+  return () => played.forEach(([f, b]) => f.replaceWith(b));
 }
 
 // ---- The Buzzer League: a playable round ----------------------------------------------------------
@@ -279,13 +274,7 @@ function reportcard(tl, el) {
   tl.addLabel('end');
 }
 
-/** What's Up: the Instagram reel loads only when its slide is near. */
-function news(tl, el) {
-  const f = el.querySelector('iframe[data-src]');
-  if (f && !f.src) f.src = f.dataset.src;
-}
-
-const own = { ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard, news };
+const own = { ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard };
 
 /** Videos run only while their slide is on; they load only when it is near. */
 function videos(tl, el) {

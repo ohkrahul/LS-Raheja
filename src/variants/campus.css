@@ -1,17 +1,17 @@
-/* Campus (default): the deck's own light look. White and light-grey grounds, deep teal type, SES orange highlights. */
+/* Campus (default, the one the client picked): the LS Raheja brand system as base.css sets it. Warm ivory grounds,
+   deep blue type, sky blue chapter openers, crimson only as an accent. Minimal, lots of air. */
 html[data-variant='campus'] {
-  --p-bg: #FFFFFF; --p-card: #F3F5F6;
-  --card-shadow: 0 18px 50px rgba(13, 65, 87, 0.14);
+  --card-shadow: 0 18px 50px rgba(18, 59, 82, 0.12);
 }
-/* the SES shield's two halves, as a soft motif behind the breakers and the cover */
+/* soft rings behind the breakers, the cover and the thank-you */
 [data-variant='campus'] .breaker::after, [data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after {
   content: ''; position: absolute; right: -12vw; bottom: -30vh; width: 64vw; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(255, 255, 255, 0.08) 0 60%, transparent 60.2%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(255, 255, 255, 0.09) 0 60%, transparent 60.2%);
   pointer-events: none;
 }
-[data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after { background: radial-gradient(circle, rgba(12, 168, 191, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(12, 168, 191, 0.08) 0 60%, transparent 60.2%); left: -20vw; right: auto; }
+[data-variant='campus'] .open::after, [data-variant='campus'] .thanks::after { background: radial-gradient(circle, rgba(111, 168, 199, 0.16) 0 40%, transparent 40.2%), radial-gradient(circle, rgba(111, 168, 199, 0.08) 0 60%, transparent 60.2%); left: -20vw; right: auto; }
 /* chapter opener: three brand bands sweep across */
 [data-variant='campus'] .fx i { left: 0; right: 0; height: 34vh; transform-origin: 0 50%; }
-[data-variant='campus'] .fx i:nth-child(1) { top: 0; background: #0D4157; }
-[data-variant='campus'] .fx i:nth-child(2) { top: 33vh; background: #0CA8BF; }
-[data-variant='campus'] .fx i:nth-child(3) { top: 66vh; background: #F05A28; }
+[data-variant='campus'] .fx i:nth-child(1) { top: 0; background: #123B52; }
+[data-variant='campus'] .fx i:nth-child(2) { top: 33vh; background: #6FA8C7; }
+[data-variant='campus'] .fx i:nth-child(3) { top: 66vh; background: #D0121E; }

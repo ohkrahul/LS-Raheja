@@ -8,3 +8,9 @@ scripts/_*.mjs
 
 .vercel
 .env*
+
+# the team's source files dropped in the project root (creatives, video, brand system): converted into public/
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4

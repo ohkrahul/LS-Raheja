@@ -1,18 +1,21 @@
 """Pull the deck's pictures into public/img (WebP) and its reference reels into public/video (MP4, faststart).
 Usage: python scripts/extract-deck.py "<deck.pptx>"   (needs ffmpeg on PATH or FFMPEG=<path>)
-Numbering of "LS Raheja Creative.pptx" (15 Dec 2026, 31 slides).
-Not pulled on purpose: image1-4 (the category-audit charts) and image5 (the white-space Venn) are rebuilt in HTML.
+Numbering of "LS Raheja Creative (1).pptx" (16 Dec 2026, 41 slides; the 15 Dec deck numbers image1-16 and media1-4 the same).
+Not pulled on purpose: image1-4 (the category-audit charts) and image5 (the white-space Venn) are rebuilt in HTML;
+image10/14/15/16 and media2 were replaced by the team's revised creatives (16 Dec, see docs/progress.md), so a re-run
+must not overwrite quiz-faceoff, podcast, only-at, spotlight or admission-film.
 """
 import io, os, subprocess, sys, zipfile
 from PIL import Image
 
 IMG = {  # deck media -> (site asset, max edge px)
     'image6.jpeg': ('vlog-1', 1000), 'image7.jpeg': ('vlog-2', 1000), 'image8.jpeg': ('vlog-3', 1000),
-    'image9.png': ('quiz-ref', 900), 'image10.png': ('quiz-faceoff', 1400),
-    'image11.png': ('admission-ref', 900), 'image12.png': ('bts-ref', 900), 'image13.png': ('trend-ref', 900),
-    'image14.png': ('podcast', 1800), 'image15.png': ('only-at', 1300), 'image16.png': ('spotlight', 1300),
+    'image9.png': ('quiz-ref', 900), 'image12.png': ('bts-ref', 900), 'image13.png': ('trend-ref', 900),
+    'image17.png': ('news-ref', 900), 'image18.png': ('report-kv', 1800), 'image19.png': ('lesson-1', 1000),
+    'image20.png': ('lesson-2', 800), 'image21.png': ('bell', 1800), 'image22.png': ('promise', 1800),
+    'image23.png': ('dear-mjds', 1254), 'image24.png': ('teachers-take', 1254),
 }
-VID = {'media1.mp4': 'quiz-ref', 'media2.mp4': 'admission-ref', 'media3.mp4': 'bts-ref', 'media4.mp4': 'trend-ref'}
+VID = {'media1.mp4': 'quiz-ref', 'media3.mp4': 'bts-ref', 'media4.mp4': 'trend-ref', 'media5.mp4': 'news-ref'}
 
 
 def main(deck):
