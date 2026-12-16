@@ -274,7 +274,27 @@ function reportcard(tl, el) {
   tl.addLabel('end');
 }
 
-const own = { ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard };
+/** A film's storyboard: Part 1 shows on arrival; each click (or a Part tab) brings on the next frame. */
+function board(tl, el, sig) {
+  if (scrollMode) return;
+  const frames = [...el.querySelectorAll('.board-frames figure')];
+  const tabs = [...el.querySelectorAll('.board-tabs button')];
+  const starts = [];
+  frames.forEach((f, k) => {
+    const at = k ? tl.duration() + 0.05 : Math.max(0, tl.duration() - 0.5);
+    starts.push(at);
+    if (k) {
+      tl.set(tabs[k - 1], { attr: { 'aria-selected': 'false' } }, at);
+      tl.to(frames[k - 1], { autoAlpha: 0, duration: 0.4 }, at);
+      tl.fromTo(f, { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power3.out' }, at + 0.1);
+    }
+    tl.set(tabs[k], { attr: { 'aria-selected': 'true' } }, at);
+    tl.addLabel(`part${k}`);
+  });
+  tabs.forEach((b, k) => b.addEventListener('click', () => jump(el, k, starts[k]), { signal: sig }));
+}
+
+const own = { 'rollcall-idea': board, 'reportcard-idea': board, ask, audit, whitespace, insight: (tl, el) => counters(tl, el, 0.7), shine, formats, rollcall, vlog, 'quiz-play': quizPlay, reportcard };
 
 /** Videos run only while their slide is on; they load only when it is near. */
 function videos(tl, el) {

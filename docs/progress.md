@@ -141,3 +141,8 @@ revisit work; no errors.
 - Roll Call register: rows size to their names (smaller hand font) instead of stretching to the bottom of the screen; the stage ends well above the presenter bar.
 - Checked: all 40 slides at 1280×720 and 1536×730 match 1920; hover-to-enlarge lands right at 1366; phone 390 unchanged.
 - Parked: a "Look & feel" section before the films with Atharv's palette, fonts and two reference boards (files in the project folder).
+
+## Look & feel + film storyboards (16 Dec 2026, Atharv via WhatsApp)
+- Three new slides before the films (after "Hero, hub and hygiene"): lf-colour (the four swatches in their proportions, Atharv's palette text), lf-type (live Playfair Display + Manrope specimens, his typography text), lf-refs (his two reference boards, cropped from Reference.png / Reference_02.png to public/img/lf-refs-1/2.webp, hover to enlarge). The deck is now 43 slides: Roll Call moves from 13 to 16, Admission videos from 18 to 21.
+- Storyboards: Roll Call 1–3 on rollcall-idea, Report Card 1–2 on reportcard-idea (replaces the little tilted progress-report card). Part 1 shows on arrival; each click or Part tab brings on the next frame (board() in slides.js); phones show all parts stacked.
+- Flag for Atharv: the Report Card frames (an MJDS film) show "L.S. Raheja College" on the report card and on the end card; frame 6's own caption says the end card carries the M.J. Jayant Dalal High School logo.

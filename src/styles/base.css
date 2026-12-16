@@ -380,10 +380,6 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .series b { display: block; font: 800 1.08em var(--font-display); color: var(--kicker); }
 
 /* ---------- Report Card: the idea ------------------------------------------------------------------- */
-.mini-card { width: clamp(280px, calc(26 * var(--vw)), 460px); display: grid; gap: 0; padding: calc(3 * var(--vh)) calc(2 * var(--vw)); border-radius: 6px; background: #FFFCF5; color: var(--deep); box-shadow: var(--card-shadow); rotate: 3deg; }
-.mc-head { font: 800 14px var(--font-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--deep); padding-bottom: calc(1.2 * var(--vh)); border-bottom: 2px solid var(--deep); }
-.mc-row { display: flex; justify-content: space-between; padding: calc(1.2 * var(--vh)) 0; border-bottom: 1px solid rgba(18, 59, 82, 0.15); font: 600 clamp(15px, calc(1.15 * var(--vw)), 20px) var(--font-body); }
-.mc-row.pen { font: 700 clamp(20px, calc(1.6 * var(--vw)), 28px) var(--font-hand); color: var(--pen); }
 
 /* ---------- Report Card: the script (showpiece) -------------------------------------------------------- */
 .reportcard { grid-template-rows: minmax(0, 1fr); }
@@ -417,6 +413,38 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .sign { display: flex; align-items: center; gap: 18px; font: 800 22px var(--font-display); color: var(--text); }
 .sign img { height: 46px; width: auto; }
 .sign span { color: var(--text-2); font-weight: 600; }
+
+/* ---------- Look & feel (team, 16 Dec): palette, type, references ---------------------------------------- */
+.swatches { width: 56cqw; height: 88cqh; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(18, 59, 82, 0.14); box-shadow: var(--card-shadow); }
+.sw { flex: var(--f) 1 0; min-height: 0; margin: 0; display: flex; align-items: center; gap: 0.7em; padding: 0 calc(2.6 * var(--vw)); font: 700 clamp(15px, calc(1.35 * var(--vw)), 26px) var(--font-label); letter-spacing: 0.04em; text-transform: uppercase; }
+.sw span { font-weight: 500; opacity: 0.85; }
+.sw.ivory { background: var(--ivory); color: var(--red); }
+.sw.deep { background: var(--deep); color: var(--sky); }
+.sw.sky { background: var(--sky); color: var(--deep); }
+.sw.red { background: var(--red); color: var(--ivory); }
+.specimen { width: 52cqw; display: grid; gap: calc(0.8 * var(--vh)); color: var(--red); }
+.spec-head { display: flex; align-items: center; gap: 1.2em; color: var(--deep); margin-bottom: calc(1 * var(--vh)); }
+.spec-head::after { content: ''; flex: 1; height: 1px; background: var(--deep); }
+.spec-serif + .spec-head { margin-top: calc(5 * var(--vh)); }
+.spec-serif { font-family: var(--font-display); font-size: clamp(26px, calc(2.4 * var(--vw)), 46px); line-height: 1.25; }
+.spec-sans { font-family: var(--font-body); font-size: clamp(22px, calc(2.1 * var(--vw)), 40px); line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
+.lf-pics { display: flex; align-items: center; gap: 2cqw; }
+.lf-pics .frame { height: min(24cqw, 82cqh); aspect-ratio: var(--ar); }
+
+/* ---------- Film storyboards: Part 1 on arrival, a click (or a tab) for the next ------------------------- */
+.board { display: grid; gap: calc(1.4 * var(--vh)); justify-items: start; }
+.board-frames { display: grid; width: var(--bw, min(50cqw, calc((100cqh - 60px) * 1.777))); }
+.board-frames figure { grid-area: 1 / 1; }
+.board-frames figure + figure { visibility: hidden; opacity: 0; }
+.board-frames .frame { aspect-ratio: var(--ar); }
+.board-tabs { display: flex; align-items: center; gap: 10px; }
+.board-tabs .label { margin-right: 6px; }
+.board-tabs button { padding: 0.55em 1.1em; border-radius: 999px; border: 1px solid rgba(18, 59, 82, 0.25); background: transparent; color: var(--deep); font: 700 13px var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.board-tabs button[aria-selected='true'] { background: var(--deep); border-color: var(--deep); color: var(--ivory); }
+.rc-idea { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(4 * var(--vw)); }
+.rc-idea .slide-head { grid-area: 1 / 1; }
+.rc-idea .rc-places { grid-area: 2 / 1; }
+.rc-idea .board { grid-area: 1 / 2 / 3; align-self: center; --bw: calc(44 * var(--vw)); }
 
 /* ---------- Narrower laptops --------------------------------------------------------------------------------- */
 @media (max-width: 1279px) {
@@ -463,3 +491,11 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; 
 .is-scroll .sparks { display: none; }
 .is-scroll .chart li { grid-template-columns: 8.5em minmax(0, 1fr) 3.6em; }
 .is-scroll .hhh .col.is-off { display: none; } /* phones: a focus copy shows only its own column */
+.is-scroll .board-frames { width: 100%; gap: 12px; }
+.is-scroll .board-frames figure { grid-area: auto; }
+.is-scroll .board-frames figure + figure { visibility: visible; opacity: 1; }
+.is-scroll .board-tabs { display: none; }
+.is-scroll :is(.swatches, .specimen, .lf-pics) { width: 100%; }
+.is-scroll .swatches { height: 420px; }
+.is-scroll .lf-pics { flex-direction: column; }
+.is-scroll .lf-pics figure, .is-scroll .lf-pics .frame { width: 100%; height: auto; }
